@@ -1,9 +1,9 @@
 ﻿line_id,category,model,spec,ports,throughput_gbps,price_cny,source_id,credibility,fetched_at,note
-S5130-28G,switching,S5130-28G,28 口千兆三层交换机（万兆上行 4×10G）,24x1G+4x10G,24,L1,S1,secondary,2026-10-04,型号与端口为公开产品页口径
-S5130-52G,switching,S5130-52G,52 口千兆三层交换机（万兆上行 4×10G）,48x1G+4x10G,24,L1,S1,secondary,2026-10-04,上行端口数须与光模块方案匹配
-S6520X-30QC,switching,S6520X-30QC,30 口 ×10G 三层交换机（40G/100G 上行）,24x10G+2x40G+4x100G,24,L1,S1,secondary,2026-10-04,数据中心场景核心型号
-S6520X-54QC,switching,S6520X-54QC,54 口 ×10G 三层交换机（40G/100G 上行）,48x10G+2x40G+4x100G,24,L1,S1,secondary,2026-10-04,高密 10G 接入
-S6805-64HF,switching,S6805-64HF,64 口 ×100G 数据中心交换机,-,64,L1,S1,secondary,2026-10-04,AI 训练集群参数面
-S6850-56HF,switching,S6850-56HF,56 口 ×100G 数据中心交换机,-,56,L1,S1,secondary,2026-10-04,存储网络场景
-R4900,router,R4900-G5,1U 机架路由器（双主控）,4x1G+2x10G,4,L1,S1,secondary,2026-10-04,互联网出口场景
-WA4320i,wireless,WA4320i,Wi-Fi 6E 吸顶 AP（AX5400）,-,-,L1,S1,secondary,2026-10-04,企业级 WLAN
+千兆三层交换机 28 口,switching,千兆三层交换机 28 口,28 口千兆三层交换机（万兆上行 4×10G）,24x1G+4x10G,24,L1,S1,secondary,2026-10-04,型号与端口为公开产品页口径
+千兆三层交换机 52 口,switching,千兆三层交换机 52 口,52 口千兆三层交换机（万兆上行 4×10G）,48x1G+4x10G,24,L1,S1,secondary,2026-10-04,上行端口数须与光模块方案匹配
+万兆三层交换机 30 口,switching,万兆三层交换机 30 口,30 口 ×10G 三层交换机（40G/100G 上行）,24x10G+2x40G+4x100G,24,L1,S1,secondary,2026-10-04,数据中心场景核心型号
+万兆三层交换机 54 口,switching,万兆三层交换机 54 口,54 口 ×10G 三层交换机（40G/100G 上行）,48x10G+2x40G+4x100G,24,L1,S1,secondary,2026-10-04,高密 10G 接入
+数据中心交换机 64×100G,switching,数据中心交换机 64×100G,64 口 ×100G 数据中心交换机,-,64,L1,S1,secondary,2026-10-04,AI 训练集群参数面
+数据中心交换机 56×100G,switching,数据中心交换机 56×100G,56 口 ×100G 数据中心交换机,-,56,L1,S1,secondary,2026-10-04,存储网络场景
+机架路由器 1U,router,机架路由器 1U,1U 机架路由器（双主控）,4x1G+2x10G,4,L1,S1,secondary,2026-10-04,互联网出口场景
+企业级 Wi-Fi 6E 吸顶 AP,wireless,企业级 Wi-Fi 6E 吸顶 AP,Wi-Fi 6E 吸顶 AP（AX5400）,-,-,L1,S1,secondary,2026-10-04,企业级 WLAN

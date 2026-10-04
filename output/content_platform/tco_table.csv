@@ -1,13 +1,13 @@
 ﻿档位,产品线,型号,规格,数量,成本指数,价格,来源
-标配,networking,S6850-56HF,56 口 ×100G 数据中心交换机,35,157.5,须现场询价,智能联接 S6850-56HF（来源 S1，可信度 secondary）
-标配,compute,UniPoD S80000,超节点 8 卡形态,3,36.0,须现场询价,智慧计算 UniPoD S80000（来源 S2，可信度 secondary）
-标配,storage,OceanStor Pacific 分布式,分布式文件系统集群,9,54.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
-标配,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,2,2.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）
-推荐,networking,S6850-56HF,56 口 ×100G 数据中心交换机,35,157.5,须现场询价,智能联接 S6850-56HF（来源 S1，可信度 secondary）
-推荐,compute,UniPoD S80000,超节点 8 卡形态,3,36.0,须现场询价,智慧计算 UniPoD S80000（来源 S2，可信度 secondary）
-推荐,storage,OceanStor Pacific 分布式,分布式文件系统集群,9,54.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
-推荐,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,2,2.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）
-高性能,networking,S6850-56HF,56 口 ×100G 数据中心交换机,47,211.5,须现场询价,智能联接 S6850-56HF（来源 S1，可信度 secondary）
-高性能,compute,UniPoD S80000,超节点 8 卡形态,4,48.0,须现场询价,智慧计算 UniPoD S80000（来源 S2，可信度 secondary）
-高性能,storage,OceanStor Pacific 分布式,分布式文件系统集群,13,78.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
-高性能,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,2,2.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）
+标配,networking,数据中心交换机 56×100G,56 口 ×100G 数据中心交换机,35,157.5,须现场询价,智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）
+标配,compute,通用超节点 8 卡,超节点 8 卡形态,3,36.0,须现场询价,智慧计算 通用超节点 8 卡（来源 S2，可信度 secondary）
+标配,storage,分布式文件存储集群,分布式文件系统集群,9,54.0,须现场询价,智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）
+标配,云与智能,私有云套件,onpremise 私有云套件,2,2.0,须现场询价,云与智能 私有云套件（来源 S4，可信度 secondary）
+推荐,networking,数据中心交换机 56×100G,56 口 ×100G 数据中心交换机,35,157.5,须现场询价,智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）
+推荐,compute,通用超节点 8 卡,超节点 8 卡形态,3,36.0,须现场询价,智慧计算 通用超节点 8 卡（来源 S2，可信度 secondary）
+推荐,storage,分布式文件存储集群,分布式文件系统集群,9,54.0,须现场询价,智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）
+推荐,云与智能,私有云套件,onpremise 私有云套件,2,2.0,须现场询价,云与智能 私有云套件（来源 S4，可信度 secondary）
+高性能,networking,数据中心交换机 56×100G,56 口 ×100G 数据中心交换机,47,211.5,须现场询价,智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）
+高性能,compute,通用超节点 8 卡,超节点 8 卡形态,4,48.0,须现场询价,智慧计算 通用超节点 8 卡（来源 S2，可信度 secondary）
+高性能,storage,分布式文件存储集群,分布式文件系统集群,13,78.0,须现场询价,智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）
+高性能,云与智能,私有云套件,onpremise 私有云套件,2,2.0,须现场询价,云与智能 私有云套件（来源 S4，可信度 secondary）

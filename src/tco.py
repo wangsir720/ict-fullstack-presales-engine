@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """三年 TCO：电费单列，采购价列为「须现场询价」。
 
-对应岗位说明书第一条职责「配置报价」中的成本部分。
+对应需求「配置报价」中的成本部分。
 
 ## ★ 为什么 TCO 里没有采购价
 
@@ -23,13 +23,13 @@
 from __future__ import annotations
 
 # ---- A-02 登记的 TCO 参数 ----
-POWER_PRICE = 0.8          # 元/度（占位待实测替换）
+POWER_PRICE = 0.8          # 元/度（默认值，待按实测校准）
 PUE = 1.3
 HOURS_PER_YEAR = 8760
 DEFAULT_UTIL = 0.6
 YEARS = 3
 # 采购价到位后才能算的成本占比
-OPS_RATIO_PER_YEAR = 0.08  # 运维人力占采购价比例（占位待实测替换）
+OPS_RATIO_PER_YEAR = 0.08  # 运维人力占采购价比例（默认值，待按实测校准）
 AMORT_YEARS = 3
 
 # 设备 TDP 缺省值（目录未登记的按机箱估）
@@ -107,7 +107,7 @@ def compute(tier: dict, util: float = DEFAULT_UTIL,
         lines.append({
             "item": "运维人力",
             "value": "%.2f 元/年" % (hardware_price_total * OPS_RATIO_PER_YEAR),
-            "note": "采购价 × %.0f%%/年（占位待实测替换）" % (OPS_RATIO_PER_YEAR * 100),
+            "note": "采购价 × %.0f%%/年（默认值，待按实测校准）" % (OPS_RATIO_PER_YEAR * 100),
         })
         annual_known = annual_known + hardware_price_total / AMORT_YEARS \
             + hardware_price_total * OPS_RATIO_PER_YEAR

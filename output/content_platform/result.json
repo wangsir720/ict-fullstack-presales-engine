@@ -38,12 +38,12 @@
           "line": "networking",
           "line_label": "networking",
           "ha_critical": true,
-          "model": "S6850-56HF",
+          "model": "数据中心交换机 56×100G",
           "spec": "56 口 ×100G 数据中心交换机",
           "qty": 26,
           "cost_index": 4.5,
           "why": "并发 500000 → 单台覆盖 20000 并发 → 26 台；带宽需求 400 Gbps × 冗余 1.2 = 480 Gbps",
-          "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+          "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         },
@@ -51,12 +51,12 @@
           "line": "compute",
           "line_label": "compute",
           "ha_critical": true,
-          "model": "UniPoD S80000",
+          "model": "通用超节点 8 卡",
           "spec": "超节点 8 卡形态",
           "qty": 2,
           "cost_index": 12.0,
-          "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
-          "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+          "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用超节点 8 卡 单台 512 核，高可用需 2 台 → 2 台",
+          "cite": "智慧计算 通用超节点 8 卡（来源 S2，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         },
@@ -64,12 +64,12 @@
           "line": "storage",
           "line_label": "storage",
           "ha_critical": true,
-          "model": "OceanStor Pacific 分布式",
+          "model": "分布式文件存储集群",
           "spec": "分布式文件系统集群",
           "qty": 7,
           "cost_index": 6.0,
-          "why": "原始容量需求 8000 TB 超过单台最大主存储 OceanStor Pacific 分布式 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
-          "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+          "why": "原始容量需求 8000 TB 超过单台最大主存储 分布式文件存储集群 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
+          "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         },
@@ -77,12 +77,12 @@
           "line": "cloud_security",
           "line_label": "云与智能",
           "ha_critical": true,
-          "model": "UniCloud UDS 私有云",
+          "model": "私有云套件",
           "spec": "onpremise 私有云套件",
           "qty": 1,
           "cost_index": 1.0,
           "why": "并发 500000 与算力 1020 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
-          "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+          "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         }
@@ -113,12 +113,12 @@
             "line": "networking",
             "line_label": "networking",
             "ha_critical": true,
-            "model": "S6850-56HF",
+            "model": "数据中心交换机 56×100G",
             "spec": "56 口 ×100G 数据中心交换机",
             "qty": 35,
             "cost_index": 157.5,
             "why": "并发 500000 → 单台覆盖 20000 并发 → 26 台；带宽需求 400 Gbps × 冗余 1.2 = 480 Gbps",
-            "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+            "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -126,12 +126,12 @@
             "line": "compute",
             "line_label": "compute",
             "ha_critical": true,
-            "model": "UniPoD S80000",
+            "model": "通用超节点 8 卡",
             "spec": "超节点 8 卡形态",
             "qty": 3,
             "cost_index": 36.0,
-            "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
-            "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+            "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用超节点 8 卡 单台 512 核，高可用需 2 台 → 2 台",
+            "cite": "智慧计算 通用超节点 8 卡（来源 S2，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -139,12 +139,12 @@
             "line": "storage",
             "line_label": "storage",
             "ha_critical": true,
-            "model": "OceanStor Pacific 分布式",
+            "model": "分布式文件存储集群",
             "spec": "分布式文件系统集群",
             "qty": 9,
             "cost_index": 54.0,
-            "why": "原始容量需求 8000 TB 超过单台最大主存储 OceanStor Pacific 分布式 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
-            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "why": "原始容量需求 8000 TB 超过单台最大主存储 分布式文件存储集群 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
+            "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -152,12 +152,12 @@
             "line": "cloud_security",
             "line_label": "云与智能",
             "ha_critical": true,
-            "model": "UniCloud UDS 私有云",
+            "model": "私有云套件",
             "spec": "onpremise 私有云套件",
             "qty": 2,
             "cost_index": 2.0,
             "why": "并发 500000 与算力 1020 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
-            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           }
@@ -177,12 +177,12 @@
             "line": "networking",
             "line_label": "networking",
             "ha_critical": true,
-            "model": "S6850-56HF",
+            "model": "数据中心交换机 56×100G",
             "spec": "56 口 ×100G 数据中心交换机",
             "qty": 35,
             "cost_index": 157.5,
             "why": "并发 500000 → 单台覆盖 20000 并发 → 26 台；带宽需求 400 Gbps × 冗余 1.2 = 480 Gbps",
-            "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+            "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -190,12 +190,12 @@
             "line": "compute",
             "line_label": "compute",
             "ha_critical": true,
-            "model": "UniPoD S80000",
+            "model": "通用超节点 8 卡",
             "spec": "超节点 8 卡形态",
             "qty": 3,
             "cost_index": 36.0,
-            "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
-            "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+            "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用超节点 8 卡 单台 512 核，高可用需 2 台 → 2 台",
+            "cite": "智慧计算 通用超节点 8 卡（来源 S2，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -203,12 +203,12 @@
             "line": "storage",
             "line_label": "storage",
             "ha_critical": true,
-            "model": "OceanStor Pacific 分布式",
+            "model": "分布式文件存储集群",
             "spec": "分布式文件系统集群",
             "qty": 9,
             "cost_index": 54.0,
-            "why": "原始容量需求 8000 TB 超过单台最大主存储 OceanStor Pacific 分布式 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
-            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "why": "原始容量需求 8000 TB 超过单台最大主存储 分布式文件存储集群 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
+            "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -216,12 +216,12 @@
             "line": "cloud_security",
             "line_label": "云与智能",
             "ha_critical": true,
-            "model": "UniCloud UDS 私有云",
+            "model": "私有云套件",
             "spec": "onpremise 私有云套件",
             "qty": 2,
             "cost_index": 2.0,
             "why": "并发 500000 与算力 1020 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
-            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           }
@@ -241,12 +241,12 @@
             "line": "networking",
             "line_label": "networking",
             "ha_critical": true,
-            "model": "S6850-56HF",
+            "model": "数据中心交换机 56×100G",
             "spec": "56 口 ×100G 数据中心交换机",
             "qty": 47,
             "cost_index": 211.5,
             "why": "并发 500000 → 单台覆盖 20000 并发 → 26 台；带宽需求 400 Gbps × 冗余 1.2 = 480 Gbps",
-            "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+            "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -254,12 +254,12 @@
             "line": "compute",
             "line_label": "compute",
             "ha_critical": true,
-            "model": "UniPoD S80000",
+            "model": "通用超节点 8 卡",
             "spec": "超节点 8 卡形态",
             "qty": 4,
             "cost_index": 48.0,
-            "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
-            "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+            "why": "核需求 1020 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用超节点 8 卡 单台 512 核，高可用需 2 台 → 2 台",
+            "cite": "智慧计算 通用超节点 8 卡（来源 S2，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -267,12 +267,12 @@
             "line": "storage",
             "line_label": "storage",
             "ha_critical": true,
-            "model": "OceanStor Pacific 分布式",
+            "model": "分布式文件存储集群",
             "spec": "分布式文件系统集群",
             "qty": 13,
             "cost_index": 78.0,
-            "why": "原始容量需求 8000 TB 超过单台最大主存储 OceanStor Pacific 分布式 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
-            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "why": "原始容量需求 8000 TB 超过单台最大主存储 分布式文件存储集群 的 1200 TB → 须 **7 台集群**（不能降级选小型号，小型号根本装不下）",
+            "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -280,12 +280,12 @@
             "line": "cloud_security",
             "line_label": "云与智能",
             "ha_critical": true,
-            "model": "UniCloud UDS 私有云",
+            "model": "私有云套件",
             "spec": "onpremise 私有云套件",
             "qty": 2,
             "cost_index": 2.0,
             "why": "并发 500000 与算力 1020 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
-            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           }
@@ -320,7 +320,7 @@
       {
         "item": "整机功耗",
         "value": "8085 W",
-        "note": "**以下型号目录未登记 TDP，按机箱 150 W 估算：S6850-56HF、UniPoD S80000、OceanStor Pacific 分布式、UniCloud UDS 私有云**"
+        "note": "**以下型号目录未登记 TDP，按机箱 150 W 估算：数据中心交换机 56×100G、通用超节点 8 卡、分布式文件存储集群、私有云套件**"
       },
       {
         "item": "年运行小时",
@@ -372,7 +372,7 @@
       "direct_margin": 0.0737,
       "critical_margin": 0.05,
       "ict_margin": 0.1651,
-      "source": "紫光股份 2025 年报（公开披露）"
+      "source": "ICT 行业公开年报（公开披露）"
     },
     "rules_checked": 5
   },
@@ -399,10 +399,10 @@
         "answer": "覆盖",
         "reason": "配置含 networking 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniPoD S80000"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用超节点 8 卡"
         ]
       },
       {
@@ -414,10 +414,10 @@
         "answer": "覆盖",
         "reason": "配置含 compute 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniPoD S80000"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用超节点 8 卡"
         ]
       },
       {
@@ -429,10 +429,10 @@
         "answer": "覆盖",
         "reason": "配置含 storage 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniPoD S80000"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用超节点 8 卡"
         ]
       },
       {
@@ -444,10 +444,10 @@
         "answer": "需专项承诺",
         "reason": "高可用 类要求不通过配置体现，须以服务承诺或协议条款响应",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniPoD S80000"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用超节点 8 卡"
         ]
       },
       {
@@ -459,10 +459,10 @@
         "answer": "覆盖",
         "reason": "配置含 cloud_security 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniPoD S80000"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用超节点 8 卡"
         ]
       },
       {
@@ -474,10 +474,10 @@
         "answer": "需专项承诺",
         "reason": "服务 类要求不通过配置体现，须以服务承诺或协议条款响应",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniPoD S80000"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用超节点 8 卡"
         ]
       },
       {
@@ -489,10 +489,10 @@
         "answer": "需专项承诺",
         "reason": "交付 类要求不通过配置体现，须以服务承诺或协议条款响应",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniPoD S80000"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用超节点 8 卡"
         ]
       }
     ],
@@ -518,7 +518,7 @@
       "**主动暴露不擅长的项**：方案里写明哪些需求我们不满足、建议如何补，比被客户测出来更有说服力",
       "**交付节奏前置承诺**：互联网客户最怕的不是买贵，是买完用不上"
     ],
-    "difference_note": "岗位说明书写的是「投标**目标**」而非「投标应标」—— 应标是逐条应答（必需但不够），**目标是围绕中标做策略**。本模块在应答表之外输出打法策略，这是与纯应答工具的根本区别。",
+    "difference_note": "需求写的是「投标**目标**」而非「投标应标」—— 应标是逐条应答（必需但不够），**目标是围绕中标做策略**。本模块在应答表之外输出打法策略，这是与纯应答工具的根本区别。",
     "assumption_refs": [
       "D-01",
       "D-02"

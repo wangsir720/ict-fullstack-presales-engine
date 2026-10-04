@@ -58,7 +58,7 @@ def test_quote_shows_tco_and_unpriced():
 def test_quote_shows_margin_baseline():
     doc = _doc("quote_package.md")
     assert "7.37" in doc, "必须显示直销毛利基线（公开披露值）"
-    assert "紫光股份 2025 年报" in doc
+    assert "ICT 行业公开年报" in doc
 
 
 def test_quote_has_playbook():

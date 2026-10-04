@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """场景 → 全栈配置建议（跨产品线）。
 
-对应岗位说明书第一条职责「负责**全栈**产品的售前技术支持，包括客户交流、方案输出、
+面向**全栈**产品的售前技术支持，包括客户交流、方案输出、
 **配置报价**、投标目标、测试等」。
 
 ## 为什么要跨产品线
 
-岗位说明书要求「**全栈**产品」。互联网客户的真实需求从来不是单一条线：
+业务上要求覆盖「**全栈**产品」。互联网客户的真实需求从来不是单一条线：
 
 | 客户业务 | 实际需要的组合 |
 |---|---|
@@ -25,29 +25,29 @@ from __future__ import annotations
 
 from .catalog import Item, load_scenario, load_line
 
-# ---- B-01 登记的推导参数（占位待实测替换）----
+# ---- B-01 登记的推导参数（默认值，待按实测校准）----
 GBPS_PER_100K_USERS = 0.8          # 每 10 万并发所需带宽 Gbps
 USERS_PER_SWITCH = 20000           # 单交换机能覆盖的并发连接数
 BANDWIDTH_REDUNDANCY = 1.2         # 链路冗余系数
 # ---- B-02 存储 ----
 STORAGE_USABLE_RATIO = 0.5          # RAID 后可用容量比
-HOT_RATIO = 0.2                     # 热数据比例（占位）
+HOT_RATIO = 0.2                     # 热数据比例（默认值）
 # ---- B-03 高可用 ----
 HA_MIN_NODES = 2
 # ---- A-01 成本指数：以各产品线最低档为 1.0，按规格档次递增 ----
 COST_INDEX = {
     # 智能联接：按上行端口与端口密度
-    "S5130-28G": 1.0, "S5130-52G": 1.2, "S6520X-30QC": 2.2,
-    "S6520X-54QC": 2.6, "S6850-56HF": 4.5, "S6805-64HF": 4.8, "R4900": 2.0,
-    "WA4320i": 0.3,
+    "千兆三层交换机 28 口": 1.0, "千兆三层交换机 52 口": 1.2, "万兆三层交换机 30 口": 2.2,
+    "万兆三层交换机 54 口": 2.6, "数据中心交换机 56×100G": 4.5, "数据中心交换机 64×100G": 4.8, "机架路由器 1U": 2.0,
+    "企业级 Wi-Fi 6E 吸顶 AP": 0.3,
     # 智慧计算：按核数与形态
-    "UniServer R4900 G5 精简": 1.0, "UniServer R4900 G5-8": 1.3,
-    "UniServer R4900 G5": 2.4, "UniServer R5500 G6": 3.2,
-    "UniServer R5300 G5": 2.0, "UniPoD S80000": 12.0,
+    "通用机架服务器 1U-L": 1.0, "通用机架服务器 2U-A8": 1.3,
+    "通用机架服务器 2U-A": 2.4, "通用 GPU 服务器 2U-G": 3.2,
+    "通用存储型服务器 2U-S": 2.0, "通用超节点 8 卡": 12.0,
     # 智慧存储：按容量与形态
-    "UniBackup 备份一体机": 1.0, "OceanStor HyperCtr 超融合": 2.2,
-    "OceanStor A 系列 A6300": 2.8, "OceanStor A6300 高密": 3.2,
-    "OceanStor Pacific 分布式": 6.0,
+    "备份一体机": 1.0, "超融合一体机": 2.2,
+    "块存储阵列 A 系列": 2.8, "块存储阵列 A 系列（高密）": 3.2,
+    "分布式文件存储集群": 6.0,
 }
 
 
@@ -155,7 +155,7 @@ def _pick_networking(qty: int, bw: float) -> Item:
     这在真实项目里是错的 —— 端口密度与背板带宽不匹配会成为瓶颈。
     """
     items = load_line("networking")
-    order = ["S5130-28G", "S5130-52G", "S6520X-30QC", "S6520X-54QC", "S6850-56HF", "S6805-64HF"]
+    order = ["千兆三层交换机 28 口", "千兆三层交换机 52 口", "万兆三层交换机 30 口", "万兆三层交换机 54 口", "数据中心交换机 56×100G", "数据中心交换机 64×100G"]
     # 只在交换机型号里挑 —— 目录里还有路由器与无线 AP，不能拿它们兜底
     switches = [it for it in items if it.model in order]
     if not switches:
@@ -174,8 +174,8 @@ def _pick_networking(qty: int, bw: float) -> Item:
 
 def _pick_compute(cores_need: float, ha: bool):
     items = load_line("compute")
-    order = ["UniServer R4900 G5 精简", "UniServer R4900 G5-8", "UniServer R5300 G5",
-             "UniServer R4900 G5", "UniServer R5500 G6", "UniPoD S80000"]
+    order = ["通用机架服务器 1U-L", "通用机架服务器 2U-A8", "通用存储型服务器 2U-S",
+             "通用机架服务器 2U-A", "通用 GPU 服务器 2U-G", "通用超节点 8 卡"]
     for m in order:
         for it in items:
             if it.model == m:
@@ -201,9 +201,9 @@ def _pick_storage(raw_need: float):
     因为只做了「遍历到第一个就返回」，没检查容量是否够。
     """
     items = load_line("storage")
-    order = ["OceanStor HyperCtr 超融合", "OceanStor A 系列 A6300",
-             "OceanStor A6300 高密", "OceanStor Pacific 分布式",
-             "UniBackup 备份一体机"]
+    order = ["超融合一体机", "块存储阵列 A 系列",
+             "块存储阵列 A 系列（高密）", "分布式文件存储集群",
+             "备份一体机"]
     by_model = {it.model: it for it in items}
     for m in order:
         it = by_model.get(m)
@@ -230,7 +230,7 @@ def _pick_storage(raw_need: float):
 
 def _pick_cloud(users: float, cores_need: float) -> Item:
     items = load_line("cloud_security")
-    for m in ("UniCloud UDS 私有云", "CloudOS 云管理平台", "傲飞算力平台"):
+    for m in ("私有云套件", "云管理平台", "GPU 算力池化平台"):
         for it in items:
             if it.model == m:
                 return it

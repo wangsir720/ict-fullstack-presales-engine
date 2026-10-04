@@ -41,12 +41,12 @@
           "line": "networking",
           "line_label": "networking",
           "ha_critical": true,
-          "model": "S6850-56HF",
+          "model": "数据中心交换机 56×100G",
           "spec": "56 口 ×100G 数据中心交换机",
           "qty": 3,
           "cost_index": 4.5,
           "why": "并发 50000 → 单台覆盖 20000 并发 → 3 台；带宽需求 200 Gbps × 冗余 1.2 = 240 Gbps",
-          "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+          "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         },
@@ -54,12 +54,12 @@
           "line": "compute",
           "line_label": "compute",
           "ha_critical": true,
-          "model": "UniServer R4900 G5 精简",
+          "model": "通用机架服务器 1U-L",
           "spec": "1 路入门配置",
           "qty": 1,
           "cost_index": 1.0,
-          "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniServer R4900 G5 精简 单台 16 核，单台已够 → 1 台",
-          "cite": "智慧计算 UniServer R4900 G5 精简（来源 S2，可信度 secondary）",
+          "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用机架服务器 1U-L 单台 16 核，单台已够 → 1 台",
+          "cite": "智慧计算 通用机架服务器 1U-L（来源 S2，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         },
@@ -67,12 +67,12 @@
           "line": "storage",
           "line_label": "storage",
           "ha_critical": true,
-          "model": "OceanStor Pacific 分布式",
+          "model": "分布式文件存储集群",
           "spec": "分布式文件系统集群",
           "qty": 1,
           "cost_index": 6.0,
-          "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
-          "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+          "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 分布式文件存储集群 原始容量 1200 TB，单套满足",
+          "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         },
@@ -80,12 +80,12 @@
           "line": "cloud_security",
           "line_label": "云与智能",
           "ha_critical": false,
-          "model": "UniCloud UDS 私有云",
+          "model": "私有云套件",
           "spec": "onpremise 私有云套件",
           "qty": 1,
           "cost_index": 1.0,
           "why": "并发 50000 与算力 12 核需统一资源池，避免按物理机切分",
-          "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+          "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
           "price": null,
           "price_note": "企业级价格不公开，须现场询价"
         }
@@ -116,12 +116,12 @@
             "line": "networking",
             "line_label": "networking",
             "ha_critical": true,
-            "model": "S6850-56HF",
+            "model": "数据中心交换机 56×100G",
             "spec": "56 口 ×100G 数据中心交换机",
             "qty": 3,
             "cost_index": 13.5,
             "why": "并发 50000 → 单台覆盖 20000 并发 → 3 台；带宽需求 200 Gbps × 冗余 1.2 = 240 Gbps",
-            "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+            "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -129,12 +129,12 @@
             "line": "compute",
             "line_label": "compute",
             "ha_critical": true,
-            "model": "UniServer R4900 G5 精简",
+            "model": "通用机架服务器 1U-L",
             "spec": "1 路入门配置",
             "qty": 1,
             "cost_index": 1.0,
-            "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniServer R4900 G5 精简 单台 16 核，单台已够 → 1 台",
-            "cite": "智慧计算 UniServer R4900 G5 精简（来源 S2，可信度 secondary）",
+            "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用机架服务器 1U-L 单台 16 核，单台已够 → 1 台",
+            "cite": "智慧计算 通用机架服务器 1U-L（来源 S2，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -142,12 +142,12 @@
             "line": "storage",
             "line_label": "storage",
             "ha_critical": true,
-            "model": "OceanStor Pacific 分布式",
+            "model": "分布式文件存储集群",
             "spec": "分布式文件系统集群",
             "qty": 1,
             "cost_index": 6.0,
-            "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
-            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 分布式文件存储集群 原始容量 1200 TB，单套满足",
+            "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -155,12 +155,12 @@
             "line": "cloud_security",
             "line_label": "云与智能",
             "ha_critical": false,
-            "model": "UniCloud UDS 私有云",
+            "model": "私有云套件",
             "spec": "onpremise 私有云套件",
             "qty": 1,
             "cost_index": 1.0,
             "why": "并发 50000 与算力 12 核需统一资源池，避免按物理机切分",
-            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           }
@@ -180,12 +180,12 @@
             "line": "networking",
             "line_label": "networking",
             "ha_critical": true,
-            "model": "S6850-56HF",
+            "model": "数据中心交换机 56×100G",
             "spec": "56 口 ×100G 数据中心交换机",
             "qty": 4,
             "cost_index": 18.0,
             "why": "并发 50000 → 单台覆盖 20000 并发 → 3 台；带宽需求 200 Gbps × 冗余 1.2 = 240 Gbps",
-            "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+            "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -193,12 +193,12 @@
             "line": "compute",
             "line_label": "compute",
             "ha_critical": true,
-            "model": "UniServer R4900 G5 精简",
+            "model": "通用机架服务器 1U-L",
             "spec": "1 路入门配置",
             "qty": 1,
             "cost_index": 1.0,
-            "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniServer R4900 G5 精简 单台 16 核，单台已够 → 1 台",
-            "cite": "智慧计算 UniServer R4900 G5 精简（来源 S2，可信度 secondary）",
+            "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用机架服务器 1U-L 单台 16 核，单台已够 → 1 台",
+            "cite": "智慧计算 通用机架服务器 1U-L（来源 S2，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -206,12 +206,12 @@
             "line": "storage",
             "line_label": "storage",
             "ha_critical": true,
-            "model": "OceanStor Pacific 分布式",
+            "model": "分布式文件存储集群",
             "spec": "分布式文件系统集群",
             "qty": 1,
             "cost_index": 6.0,
-            "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
-            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 分布式文件存储集群 原始容量 1200 TB，单套满足",
+            "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -219,12 +219,12 @@
             "line": "cloud_security",
             "line_label": "云与智能",
             "ha_critical": false,
-            "model": "UniCloud UDS 私有云",
+            "model": "私有云套件",
             "spec": "onpremise 私有云套件",
             "qty": 1,
             "cost_index": 1.0,
             "why": "并发 50000 与算力 12 核需统一资源池，避免按物理机切分",
-            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           }
@@ -244,12 +244,12 @@
             "line": "networking",
             "line_label": "networking",
             "ha_critical": true,
-            "model": "S6850-56HF",
+            "model": "数据中心交换机 56×100G",
             "spec": "56 口 ×100G 数据中心交换机",
             "qty": 5,
             "cost_index": 22.5,
             "why": "并发 50000 → 单台覆盖 20000 并发 → 3 台；带宽需求 200 Gbps × 冗余 1.2 = 240 Gbps",
-            "cite": "智能联接 S6850-56HF（来源 S1，可信度 secondary）",
+            "cite": "智能联接 数据中心交换机 56×100G（来源 S1，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -257,12 +257,12 @@
             "line": "compute",
             "line_label": "compute",
             "ha_critical": true,
-            "model": "UniServer R4900 G5 精简",
+            "model": "通用机架服务器 1U-L",
             "spec": "1 路入门配置",
             "qty": 2,
             "cost_index": 2.0,
-            "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniServer R4900 G5 精简 单台 16 核，单台已够 → 1 台",
-            "cite": "智慧计算 UniServer R4900 G5 精简（来源 S2，可信度 secondary）",
+            "why": "核需求 12 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 通用机架服务器 1U-L 单台 16 核，单台已够 → 1 台",
+            "cite": "智慧计算 通用机架服务器 1U-L（来源 S2，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -270,12 +270,12 @@
             "line": "storage",
             "line_label": "storage",
             "ha_critical": true,
-            "model": "OceanStor Pacific 分布式",
+            "model": "分布式文件存储集群",
             "spec": "分布式文件系统集群",
             "qty": 2,
             "cost_index": 12.0,
-            "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
-            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "why": "原始容量需求 1000 TB = 可用 500 TB ÷ RAID 可用比 0.5 × 2 副本；型号 分布式文件存储集群 原始容量 1200 TB，单套满足",
+            "cite": "智慧存储 分布式文件存储集群（来源 S3，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           },
@@ -283,12 +283,12 @@
             "line": "cloud_security",
             "line_label": "云与智能",
             "ha_critical": false,
-            "model": "UniCloud UDS 私有云",
+            "model": "私有云套件",
             "spec": "onpremise 私有云套件",
             "qty": 2,
             "cost_index": 2.0,
             "why": "并发 50000 与算力 12 核需统一资源池，避免按物理机切分",
-            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "cite": "云与智能 私有云套件（来源 S4，可信度 secondary）",
             "price": null,
             "price_note": "企业级价格不公开，须现场询价"
           }
@@ -323,7 +323,7 @@
       {
         "item": "整机功耗",
         "value": "1155 W",
-        "note": "**以下型号目录未登记 TDP，按机箱 150 W 估算：S6850-56HF、UniServer R4900 G5 精简、OceanStor Pacific 分布式、UniCloud UDS 私有云**"
+        "note": "**以下型号目录未登记 TDP，按机箱 150 W 估算：数据中心交换机 56×100G、通用机架服务器 1U-L、分布式文件存储集群、私有云套件**"
       },
       {
         "item": "年运行小时",
@@ -375,7 +375,7 @@
       "direct_margin": 0.0737,
       "critical_margin": 0.05,
       "ict_margin": 0.1651,
-      "source": "紫光股份 2025 年报（公开披露）"
+      "source": "ICT 行业公开年报（公开披露）"
     },
     "rules_checked": 5
   },
@@ -402,10 +402,10 @@
         "answer": "覆盖",
         "reason": "配置含 networking 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniServer R4900 G5 精简"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用机架服务器 1U-L"
         ]
       },
       {
@@ -417,10 +417,10 @@
         "answer": "覆盖",
         "reason": "配置含 compute 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniServer R4900 G5 精简"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用机架服务器 1U-L"
         ]
       },
       {
@@ -432,10 +432,10 @@
         "answer": "覆盖",
         "reason": "配置含 storage 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniServer R4900 G5 精简"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用机架服务器 1U-L"
         ]
       },
       {
@@ -447,10 +447,10 @@
         "answer": "需专项承诺",
         "reason": "高可用 类要求不通过配置体现，须以服务承诺或协议条款响应",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniServer R4900 G5 精简"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用机架服务器 1U-L"
         ]
       },
       {
@@ -462,10 +462,10 @@
         "answer": "覆盖",
         "reason": "配置含 cloud_security 产品线",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniServer R4900 G5 精简"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用机架服务器 1U-L"
         ]
       },
       {
@@ -477,10 +477,10 @@
         "answer": "需专项承诺",
         "reason": "服务 类要求不通过配置体现，须以服务承诺或协议条款响应",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniServer R4900 G5 精简"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用机架服务器 1U-L"
         ]
       },
       {
@@ -492,10 +492,10 @@
         "answer": "需专项承诺",
         "reason": "交付 类要求不通过配置体现，须以服务承诺或协议条款响应",
         "models": [
-          "OceanStor Pacific 分布式",
-          "S6850-56HF",
-          "UniCloud UDS 私有云",
-          "UniServer R4900 G5 精简"
+          "分布式文件存储集群",
+          "数据中心交换机 56×100G",
+          "私有云套件",
+          "通用机架服务器 1U-L"
         ]
       }
     ],
@@ -521,7 +521,7 @@
       "**主动暴露不擅长的项**：方案里写明哪些需求我们不满足、建议如何补，比被客户测出来更有说服力",
       "**交付节奏前置承诺**：互联网客户最怕的不是买贵，是买完用不上"
     ],
-    "difference_note": "岗位说明书写的是「投标**目标**」而非「投标应标」—— 应标是逐条应答（必需但不够），**目标是围绕中标做策略**。本模块在应答表之外输出打法策略，这是与纯应答工具的根本区别。",
+    "difference_note": "需求写的是「投标**目标**」而非「投标应标」—— 应标是逐条应答（必需但不够），**目标是围绕中标做策略**。本模块在应答表之外输出打法策略，这是与纯应答工具的根本区别。",
     "assumption_refs": [
       "D-01",
       "D-02"

@@ -36,8 +36,8 @@ LINE_LABEL = {
     "cloud_security": "云与智能 / 主动安全 / 确定性网络",
 }
 
-# 目录里价格字段是占位标记 —— 企业级价格不公开
-PRICE_PLACEHOLDER = "L1"
+# 目录里价格字段是未填标记 —— 企业级价格不公开
+PRICE_NOT_SET = "L1"
 NOT_FOUND = "未查到"
 
 
@@ -82,7 +82,7 @@ class Item:
     def has_real_price(self) -> bool:
         """目录里是否有真实价格。本项目恒为 False —— 企业级价格不公开。"""
         p = self.s("price_cny")
-        return bool(p) and p != PRICE_PLACEHOLDER
+        return bool(p) and p != PRICE_NOT_SET
 
     def cite(self) -> str:
         return "%s %s（来源 %s，可信度 %s）" % (

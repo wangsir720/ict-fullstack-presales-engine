@@ -27,7 +27,7 @@ def _sc(sid="ecommerce_platform", **over):
 def test_models_only_from_catalog():
     """售前最严重的错误是凭空编型号 —— 目录外一律抛错。"""
     with pytest.raises(CatalogError) as e:
-        find_model("H3C-S99999-不存在的型号")
+        find_model("DEMO-S99999-不存在的型号")
     assert "不允许出现目录外的型号" in str(e.value)
 
 
@@ -75,7 +75,7 @@ def test_ai_scenario_does_not_pick_wifi_ap():
     """网络选型不得用无线 AP 兜底 —— 早期实现踩过这个坑。"""
     r = suggest(load_scenario("ai_inference_platform"))
     net = [i for i in r["items"] if i["line"] == "networking"][0]
-    assert "WA4320i" not in net["model"], "网络线不得选无线 AP"
+    assert "企业级 Wi-Fi 6E 吸顶 AP" not in net["model"], "网络线不得选无线 AP"
     assert net["qty"] >= 1
 
 
@@ -178,7 +178,7 @@ def test_higher_util_raises_power_cost():
 # ---------------- 毛利校验（核心） ----------------
 
 def test_margin_baseline_is_public_disclosure():
-    """7.37% 是紫光股份 2025 年报公开披露值 —— 这个数是硬的。"""
+    """7.37% 是ICT 行业公开年报公开披露值 —— 这个数是硬的。"""
     assert DIRECT_MARGIN == 0.0737
     assert CRITICAL_MARGIN < DIRECT_MARGIN < ICT_MARGIN
 
@@ -209,7 +209,7 @@ def test_every_rule_has_why_and_fix():
 # ---------------- 投标打法（核心） ----------------
 
 def test_bid_outputs_playbook_not_only_response():
-    """岗位说明书写的是「投标目标」而非「投标应标」—— 必须输出打法策略。"""
+    """需求写的是「投标目标」而非「投标应标」—— 必须输出打法策略。"""
     b = build_bid(_sc(), tier(_sc()))
     assert b["playbook"]["positioning"], "缺打法定位"
     assert b["playbook"]["leverage"], "缺差异化抓手"
