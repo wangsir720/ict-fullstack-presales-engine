@@ -1,0 +1,25 @@
+{
+  "scenario_id": "ecommerce_platform",
+  "name": "电商平台大促弹性架构",
+  "industry": "互联网/电商",
+  "requirements": {
+    "concurrent_users": 200000,
+    "peak_tps": 50000,
+    "data_tb": 300,
+    "bandwidth_gbps": 80,
+    "latency_ms": 50,
+    "availability": 0.9999
+  },
+  "constraints": {
+    "budget_cny": 8000000,
+    "power_budget_kw": 60,
+    "must_high_availability": true,
+    "peak_duration_hours": 48
+  },
+  "assumption_refs": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04"
+  ]
+}

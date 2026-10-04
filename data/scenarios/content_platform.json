@@ -1,0 +1,25 @@
+{
+  "scenario_id": "content_platform",
+  "name": "内容平台带宽与存储密集",
+  "industry": "互联网/内容",
+  "requirements": {
+    "concurrent_users": 500000,
+    "peak_tps": 200000,
+    "data_tb": 2000,
+    "bandwidth_gbps": 400,
+    "latency_ms": 30,
+    "availability": 0.9999
+  },
+  "constraints": {
+    "budget_cny": 15000000,
+    "power_budget_kw": 120,
+    "must_high_availability": true,
+    "peak_duration_hours": 24
+  },
+  "assumption_refs": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04"
+  ]
+}

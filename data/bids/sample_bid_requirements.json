@@ -1,0 +1,53 @@
+{
+  "sample_id": "GOV-BID-STRUCT-SAMPLE-001",
+  "sample_note": "本样本**仅复现公开招标公告的技术要求条目结构**，条目内容为通用 ICT 采购需求，非任何真实项目的招标文件。",
+  "source": "政府采购网公开历史招标公告的条目结构",
+  "source_id": "S8",
+  "credibility": "secondary",
+  "fetched_at": "2026-10-04",
+  "project_type": "互联网业务平台基础设施采购",
+  "requirements": [
+    {
+      "id": "TR-01",
+      "category": "网络",
+      "text": "提供核心交换机不少于 2 台，单台交换容量不低于 100Gbps，支持双主控冗余",
+      "mandatory": true
+    },
+    {
+      "id": "TR-02",
+      "category": "计算",
+      "text": "提供通用服务器不少于 4 台，单台 CPU 物理核数不低于 32 核，内存不低于 256GB",
+      "mandatory": true
+    },
+    {
+      "id": "TR-03",
+      "category": "存储",
+      "text": "提供分布式存储系统一套，裸容量不低于 500TB，可用容量不低于 300TB",
+      "mandatory": true
+    },
+    {
+      "id": "TR-04",
+      "category": "高可用",
+      "text": "核心设备须支持冗余部署，任一设备故障不影响业务连续性",
+      "mandatory": true
+    },
+    {
+      "id": "TR-05",
+      "category": "安全",
+      "text": "提供零信任接入方案，覆盖员工与第三方接入",
+      "mandatory": false
+    },
+    {
+      "id": "TR-06",
+      "category": "服务",
+      "text": "提供原厂三年质保与 7x24 响应",
+      "mandatory": true
+    },
+    {
+      "id": "TR-07",
+      "category": "交付",
+      "text": "须在合同签订后 30 日内完成交付与割接",
+      "mandatory": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+model,spec,cores,mem_gib_max,storage_bays,nic,form_factor,tdp_w,price_cny,source_id,credibility,fetched_at,note
+UniServer R4900 G5,R4900 G5 2 路通用服务器（2×至强 6338）,64,4096,12,4x25G,2U,350,L1,S2,secondary,2026-10-04,互联网通用计算主力型号
+UniServer R4900 G5-8,同 R4900 G5 8 核配置,8,512,4,2x25G,2U,180,L1,S2,secondary,2026-10-04,轻量业务配置
+UniPoD S80000,超节点 8 卡形态,512,32768,64,8x200G,8U,5600,L1,S2,secondary,2026-10-04,AI 训练/大规模推理形态
+UniServer R5500 G6,2 路 GPU 服务器,128,3072,24,2x25G+2x100G,2U,450,L1,S2,secondary,2026-10-04,AI 推理与虚拟化
+UniServer R5300 G5,2 路存储型服务器,96,2048,36,2x25G,2U,320,L1,S2,secondary,2026-10-04,存储节点形态
+UniServer R4900 G5 精简,1 路入门配置,16,512,4,2x1G,1U,150,L1,S2,secondary,2026-10-04,分支机构与开发机

@@ -1,0 +1,30 @@
+{
+  "scenario_id": "ai_inference_platform",
+  "name": "AI 推理平台",
+  "industry": "互联网/AI",
+  "requirements": {
+    "concurrent_users": 50000,
+    "peak_tps": 2000,
+    "data_tb": 500,
+    "bandwidth_gbps": 200,
+    "latency_ms": 100,
+    "availability": 0.999
+  },
+  "requirements_extra": {
+    "gpu_nodes": 12,
+    "gpu_per_node": 8,
+    "model": "大模型推理"
+  },
+  "constraints": {
+    "budget_cny": 20000000,
+    "power_budget_kw": 200,
+    "must_high_availability": false,
+    "peak_duration_hours": 24
+  },
+  "assumption_refs": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04"
+  ]
+}

@@ -1,0 +1,13 @@
+﻿档位,产品线,型号,规格,数量,成本指数,价格,来源
+标配,networking,S5130-28G,28 口千兆三层交换机（万兆上行 4×10G）,15,15.0,须现场询价,智能联接 S5130-28G（来源 S1，可信度 secondary）
+标配,compute,UniPoD S80000,超节点 8 卡形态,3,36.0,须现场询价,智慧计算 UniPoD S80000（来源 S2，可信度 secondary）
+标配,storage,OceanStor Pacific 分布式,分布式文件系统集群,2,12.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
+标配,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,2,2.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）
+推荐,networking,S5130-28G,28 口千兆三层交换机（万兆上行 4×10G）,15,15.0,须现场询价,智能联接 S5130-28G（来源 S1，可信度 secondary）
+推荐,compute,UniPoD S80000,超节点 8 卡形态,3,36.0,须现场询价,智慧计算 UniPoD S80000（来源 S2，可信度 secondary）
+推荐,storage,OceanStor Pacific 分布式,分布式文件系统集群,2,12.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
+推荐,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,2,2.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）
+高性能,networking,S5130-28G,28 口千兆三层交换机（万兆上行 4×10G）,20,20.0,须现场询价,智能联接 S5130-28G（来源 S1，可信度 secondary）
+高性能,compute,UniPoD S80000,超节点 8 卡形态,4,48.0,须现场询价,智慧计算 UniPoD S80000（来源 S2，可信度 secondary）
+高性能,storage,OceanStor Pacific 分布式,分布式文件系统集群,2,12.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
+高性能,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,2,2.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）

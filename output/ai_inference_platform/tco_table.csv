@@ -1,0 +1,13 @@
+﻿档位,产品线,型号,规格,数量,成本指数,价格,来源
+标配,networking,S6850-56HF,56 口 ×100G 数据中心交换机,3,13.5,须现场询价,智能联接 S6850-56HF（来源 S1，可信度 secondary）
+标配,compute,UniServer R4900 G5 精简,1 路入门配置,1,1.0,须现场询价,智慧计算 UniServer R4900 G5 精简（来源 S2，可信度 secondary）
+标配,storage,OceanStor Pacific 分布式,分布式文件系统集群,1,6.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
+标配,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,1,1.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）
+推荐,networking,S6850-56HF,56 口 ×100G 数据中心交换机,4,18.0,须现场询价,智能联接 S6850-56HF（来源 S1，可信度 secondary）
+推荐,compute,UniServer R4900 G5 精简,1 路入门配置,1,1.0,须现场询价,智慧计算 UniServer R4900 G5 精简（来源 S2，可信度 secondary）
+推荐,storage,OceanStor Pacific 分布式,分布式文件系统集群,1,6.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
+推荐,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,1,1.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）
+高性能,networking,S6850-56HF,56 口 ×100G 数据中心交换机,5,22.5,须现场询价,智能联接 S6850-56HF（来源 S1，可信度 secondary）
+高性能,compute,UniServer R4900 G5 精简,1 路入门配置,2,2.0,须现场询价,智慧计算 UniServer R4900 G5 精简（来源 S2，可信度 secondary）
+高性能,storage,OceanStor Pacific 分布式,分布式文件系统集群,2,12.0,须现场询价,智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）
+高性能,云与智能,UniCloud UDS 私有云,onpremise 私有云套件,2,2.0,须现场询价,云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）

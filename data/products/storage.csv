@@ -1,0 +1,6 @@
+model,spec,raw_capacity_tb,usable_capacity_tb,read_iops,write_iops,read_mb_s,write_mb_s,protection,raid_support,price_cny,source_id,credibility,fetched_at,note
+OceanStor A 系列 A6300,块存储阵列（双控）,600,300,600000,400000,8000,6000,RAID 1/5/6/10,RAID1/5/6/10,L1,S3,secondary,2026-10-04,通用块存储
+OceanStor A6300 高密,高密块存储（36 盘位）,648,324,720000,480000,10000,8000,RAID 1/5/6/10,RAID1/5/6/10,L1,S3,secondary,2026-10-04,容量与 IOPS 兼顾
+OceanStor Pacific 分布式,分布式文件系统集群,1200,1200,900000,700000,12000,10000,EC 纠删码,EC 8+3,L1,S3,secondary,2026-10-04,非结构化数据海量存储
+OceanStor HyperCtr 超融合,超融合一体机（计算+存储）,200,150,300000,200000,4000,3000,RAID 1/5/6,RAID1/5/6,L1,S3,secondary,2026-10-04,中小规模虚拟化
+UniBackup 备份一体机,备份一体机,60,45,-,-,800,800,重复数据删除,去重/压缩,L1,S3,secondary,2026-10-04,数据保护

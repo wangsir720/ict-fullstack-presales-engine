@@ -1,0 +1,528 @@
+{
+  "scenario": {
+    "scenario_id": "ecommerce_platform",
+    "name": "电商平台大促弹性架构",
+    "industry": "互联网/电商",
+    "requirements": {
+      "concurrent_users": 200000,
+      "peak_tps": 50000,
+      "data_tb": 300,
+      "bandwidth_gbps": 80,
+      "latency_ms": 50,
+      "availability": 0.9999
+    },
+    "constraints": {
+      "budget_cny": 8000000,
+      "power_budget_kw": 60,
+      "must_high_availability": true,
+      "peak_duration_hours": 48
+    },
+    "assumption_refs": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04"
+    ]
+  },
+  "tiering": {
+    "tier_notes": [
+      "**高可用场景下标配与推荐同价**：场景要求可用性 0.9999，关键设备（compute、networking、storage、云与智能）无论哪个档位都必须 ≥2 台，倍率调整只作用在非关键设备上。这不是分档失效 —— **降档在冗余上省不出钱，只能在余量与次要设备上省**。"
+    ],
+    "scenario_id": "ecommerce_platform",
+    "scenario_name": "电商平台大促弹性架构",
+    "base": {
+      "scenario_id": "ecommerce_platform",
+      "scenario_name": "电商平台大促弹性架构",
+      "items": [
+        {
+          "line": "networking",
+          "line_label": "networking",
+          "ha_critical": true,
+          "model": "S5130-28G",
+          "spec": "28 口千兆三层交换机（万兆上行 4×10G）",
+          "qty": 11,
+          "cost_index": 1.0,
+          "why": "并发 200000 → 单台覆盖 20000 并发 → 11 台；带宽需求 80 Gbps × 冗余 1.2 = 96 Gbps",
+          "cite": "智能联接 S5130-28G（来源 S1，可信度 secondary）",
+          "price": null,
+          "price_note": "企业级价格不公开，须现场询价"
+        },
+        {
+          "line": "compute",
+          "line_label": "compute",
+          "ha_critical": true,
+          "model": "UniPoD S80000",
+          "spec": "超节点 8 卡形态",
+          "qty": 2,
+          "cost_index": 12.0,
+          "why": "核需求 258 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
+          "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+          "price": null,
+          "price_note": "企业级价格不公开，须现场询价"
+        },
+        {
+          "line": "storage",
+          "line_label": "storage",
+          "ha_critical": true,
+          "model": "OceanStor Pacific 分布式",
+          "spec": "分布式文件系统集群",
+          "qty": 1,
+          "cost_index": 6.0,
+          "why": "原始容量需求 1200 TB = 可用 600 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
+          "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+          "price": null,
+          "price_note": "企业级价格不公开，须现场询价"
+        },
+        {
+          "line": "cloud_security",
+          "line_label": "云与智能",
+          "ha_critical": true,
+          "model": "UniCloud UDS 私有云",
+          "spec": "onpremise 私有云套件",
+          "qty": 1,
+          "cost_index": 1.0,
+          "why": "并发 200000 与算力 258 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
+          "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+          "price": null,
+          "price_note": "企业级价格不公开，须现场询价"
+        }
+      ],
+      "line_count": 4,
+      "derived": {
+        "bandwidth_gbps": 96.0,
+        "cores_needed": 258.0,
+        "raw_storage_tb": 1200.0,
+        "users_per_switch": 20000
+      },
+      "total_cost_index": 42.0,
+      "cost_index_note": "**这是相对成本指数，不是价格。** 企业级设备价格不公开（电商价与项目价差 3–5 倍），指数只表达配置之间的相对关系。接入正式价格库后即得正式报价。",
+      "assumption_refs": [
+        "A-01",
+        "B-01",
+        "B-02",
+        "B-03"
+      ]
+    },
+    "tiers": [
+      {
+        "tier": "standard",
+        "label": "标配",
+        "description": "满足场景最低要求，不做冗余优化",
+        "items": [
+          {
+            "line": "networking",
+            "line_label": "networking",
+            "ha_critical": true,
+            "model": "S5130-28G",
+            "spec": "28 口千兆三层交换机（万兆上行 4×10G）",
+            "qty": 15,
+            "cost_index": 15.0,
+            "why": "并发 200000 → 单台覆盖 20000 并发 → 11 台；带宽需求 80 Gbps × 冗余 1.2 = 96 Gbps",
+            "cite": "智能联接 S5130-28G（来源 S1，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "compute",
+            "line_label": "compute",
+            "ha_critical": true,
+            "model": "UniPoD S80000",
+            "spec": "超节点 8 卡形态",
+            "qty": 3,
+            "cost_index": 36.0,
+            "why": "核需求 258 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
+            "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "storage",
+            "line_label": "storage",
+            "ha_critical": true,
+            "model": "OceanStor Pacific 分布式",
+            "spec": "分布式文件系统集群",
+            "qty": 2,
+            "cost_index": 12.0,
+            "why": "原始容量需求 1200 TB = 可用 600 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
+            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "cloud_security",
+            "line_label": "云与智能",
+            "ha_critical": true,
+            "model": "UniCloud UDS 私有云",
+            "spec": "onpremise 私有云套件",
+            "qty": 2,
+            "cost_index": 2.0,
+            "why": "并发 200000 与算力 258 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
+            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          }
+        ],
+        "total_cost_index": 65.0,
+        "meets_requirements": true,
+        "checks": [],
+        "downgrade_loss": "**冗余最小化**：单机故障需业务侧容错，但场景要求高可用，标配档仍保留 2 台冗余",
+        "upgrade_gain": "相对推荐档，**省下的钱**用于其他业务线"
+      },
+      {
+        "tier": "recommended",
+        "label": "推荐",
+        "description": "满足要求 + 关键路径冗余",
+        "items": [
+          {
+            "line": "networking",
+            "line_label": "networking",
+            "ha_critical": true,
+            "model": "S5130-28G",
+            "spec": "28 口千兆三层交换机（万兆上行 4×10G）",
+            "qty": 15,
+            "cost_index": 15.0,
+            "why": "并发 200000 → 单台覆盖 20000 并发 → 11 台；带宽需求 80 Gbps × 冗余 1.2 = 96 Gbps",
+            "cite": "智能联接 S5130-28G（来源 S1，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "compute",
+            "line_label": "compute",
+            "ha_critical": true,
+            "model": "UniPoD S80000",
+            "spec": "超节点 8 卡形态",
+            "qty": 3,
+            "cost_index": 36.0,
+            "why": "核需求 258 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
+            "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "storage",
+            "line_label": "storage",
+            "ha_critical": true,
+            "model": "OceanStor Pacific 分布式",
+            "spec": "分布式文件系统集群",
+            "qty": 2,
+            "cost_index": 12.0,
+            "why": "原始容量需求 1200 TB = 可用 600 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
+            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "cloud_security",
+            "line_label": "云与智能",
+            "ha_critical": true,
+            "model": "UniCloud UDS 私有云",
+            "spec": "onpremise 私有云套件",
+            "qty": 2,
+            "cost_index": 2.0,
+            "why": "并发 200000 与算力 258 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
+            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          }
+        ],
+        "total_cost_index": 65.0,
+        "meets_requirements": true,
+        "checks": [],
+        "downgrade_loss": "**峰值余量被压缩**：超出预估峰值后需要排队等待",
+        "upgrade_gain": "**多买的是关键路径冗余与容量余量** —— 不是单纯加机器，而是把单点故障与业务高峰都覆盖掉"
+      },
+      {
+        "tier": "high_perf",
+        "label": "高性能",
+        "description": "满足要求 + 峰值余量 2 倍",
+        "items": [
+          {
+            "line": "networking",
+            "line_label": "networking",
+            "ha_critical": true,
+            "model": "S5130-28G",
+            "spec": "28 口千兆三层交换机（万兆上行 4×10G）",
+            "qty": 20,
+            "cost_index": 20.0,
+            "why": "并发 200000 → 单台覆盖 20000 并发 → 11 台；带宽需求 80 Gbps × 冗余 1.2 = 96 Gbps",
+            "cite": "智能联接 S5130-28G（来源 S1，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "compute",
+            "line_label": "compute",
+            "ha_critical": true,
+            "model": "UniPoD S80000",
+            "spec": "超节点 8 卡形态",
+            "qty": 4,
+            "cost_index": 48.0,
+            "why": "核需求 258 = 峰值 TPS ÷ 200 + 并发 ÷ 25000；型号 UniPoD S80000 单台 512 核，高可用需 2 台 → 2 台",
+            "cite": "智慧计算 UniPoD S80000（来源 S2，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "storage",
+            "line_label": "storage",
+            "ha_critical": true,
+            "model": "OceanStor Pacific 分布式",
+            "spec": "分布式文件系统集群",
+            "qty": 2,
+            "cost_index": 12.0,
+            "why": "原始容量需求 1200 TB = 可用 600 TB ÷ RAID 可用比 0.5 × 2 副本；型号 OceanStor Pacific 分布式 原始容量 1200 TB，单套满足",
+            "cite": "智慧存储 OceanStor Pacific 分布式（来源 S3，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          },
+          {
+            "line": "cloud_security",
+            "line_label": "云与智能",
+            "ha_critical": true,
+            "model": "UniCloud UDS 私有云",
+            "spec": "onpremise 私有云套件",
+            "qty": 2,
+            "cost_index": 2.0,
+            "why": "并发 200000 与算力 258 核需统一资源池，避免按物理机切分；高可用场景须多套或跨可用区",
+            "cite": "云与智能 UniCloud UDS 私有云（来源 S4，可信度 secondary）",
+            "price": null,
+            "price_note": "企业级价格不公开，须现场询价"
+          }
+        ],
+        "total_cost_index": 82.0,
+        "meets_requirements": true,
+        "checks": [],
+        "downgrade_loss": "**基本无短板**，唯一代价是采购预算更高",
+        "upgrade_gain": "相对推荐档，**多买的是 2 倍峰值余量** —— 应对大促/活动等可预见的流量高峰，避免临时扩容来不及"
+      }
+    ],
+    "tier_warnings": [],
+    "all_tiers_valid": true,
+    "verdict_reason": "三档均满足场景最低要求",
+    "hard_constraint": "**三档都必须满足场景最低要求。** 降档只能降冗余度与余量，不能降合规性",
+    "assumption_refs": [
+      "A-01",
+      "C-01",
+      "C-02",
+      "B-03"
+    ]
+  },
+  "tco": {
+    "tier": "recommended",
+    "tier_label": "推荐",
+    "system_power_w": 3630.0,
+    "utilization": 0.6,
+    "pue": 1.3,
+    "power_price": 0.8,
+    "years": 3,
+    "lines": [
+      {
+        "item": "整机功耗",
+        "value": "3630 W",
+        "note": "**以下型号目录未登记 TDP，按机箱 150 W 估算：S5130-28G、UniPoD S80000、OceanStor Pacific 分布式、UniCloud UDS 私有云**"
+      },
+      {
+        "item": "年运行小时",
+        "value": "5256 h",
+        "note": "8760 h × 利用率 0.60"
+      },
+      {
+        "item": "年电费（IT 功耗）",
+        "value": "15263.42 元",
+        "note": "19079.3 kWh × 0.80 元/度"
+      },
+      {
+        "item": "年电费（PUE 附加）",
+        "value": "4579.03 元",
+        "note": "IT 电费 × (PUE 1.3 − 1)"
+      }
+    ],
+    "unpriced_items": [
+      {
+        "item": "设备采购价（22 台设备合计）",
+        "reason": "企业级 ICT 设备价格不公开，电商价与项目价差 3–5 倍",
+        "action": "取得正式报价后传入 hardware_price_total"
+      },
+      {
+        "item": "运维人力",
+        "reason": "按采购价 8%/年 估算，**依赖采购价故无法计算**",
+        "action": "采购价确定后自动折算"
+      }
+    ],
+    "annual_known_cny": 19842.45,
+    "three_year_known_cny": 59527.35,
+    "power_share_of_known": 1.0,
+    "completeness_note": "**合计不完整**：采购价与运维未计入。对客户报 TCO 时必须补齐，否则这个数字没有决策价值。",
+    "advice": "互联网客户看三年 TCO 时，电费常被低估。**这台设备三年要跑 26,280 小时，电费是持续支出而非一次性成本** —— 采购价只占决策的一部分。",
+    "assumption_refs": [
+      "A-02"
+    ]
+  },
+  "check": {
+    "scenario_id": "ecommerce_platform",
+    "margin_note": "**毛利率未校验** —— 采购价未给出，无法计算。取得报价后重跑本模块即可。",
+    "margin_checked": false,
+    "issues": [],
+    "issue_count": 0,
+    "p0_count": 0,
+    "verdict": "ok",
+    "verdict_reason": "报价合理性校验通过",
+    "baseline": {
+      "direct_margin": 0.0737,
+      "critical_margin": 0.05,
+      "ict_margin": 0.1651,
+      "source": "紫光股份 2025 年报（公开披露）"
+    },
+    "rules_checked": 5
+  },
+  "bid": {
+    "scenario_id": "ecommerce_platform",
+    "tier_used": "推荐",
+    "bid_sample": {
+      "id": "GOV-BID-STRUCT-SAMPLE-001",
+      "source": "政府采购网公开历史招标公告的条目结构",
+      "credibility": "secondary",
+      "note": "本样本**仅复现公开招标公告的技术要求条目结构**，条目内容为通用 ICT 采购需求，非任何真实项目的招标文件。"
+    },
+    "compliance": [
+      "**只用公开招标公告的技术要求条目结构**，不接触任何真实在投标文件",
+      "样本内容为通用 ICT 采购需求，**非任何真实项目的招标文件**"
+    ],
+    "response_table": [
+      {
+        "id": "TR-01",
+        "category": "网络",
+        "text": "提供核心交换机不少于 2 台，单台交换容量不低于 100Gbps，支持双主控冗余",
+        "mandatory": true,
+        "covered": true,
+        "answer": "覆盖",
+        "reason": "配置含 networking 产品线",
+        "models": [
+          "OceanStor Pacific 分布式",
+          "S5130-28G",
+          "UniCloud UDS 私有云",
+          "UniPoD S80000"
+        ]
+      },
+      {
+        "id": "TR-02",
+        "category": "计算",
+        "text": "提供通用服务器不少于 4 台，单台 CPU 物理核数不低于 32 核，内存不低于 256GB",
+        "mandatory": true,
+        "covered": true,
+        "answer": "覆盖",
+        "reason": "配置含 compute 产品线",
+        "models": [
+          "OceanStor Pacific 分布式",
+          "S5130-28G",
+          "UniCloud UDS 私有云",
+          "UniPoD S80000"
+        ]
+      },
+      {
+        "id": "TR-03",
+        "category": "存储",
+        "text": "提供分布式存储系统一套，裸容量不低于 500TB，可用容量不低于 300TB",
+        "mandatory": true,
+        "covered": true,
+        "answer": "覆盖",
+        "reason": "配置含 storage 产品线",
+        "models": [
+          "OceanStor Pacific 分布式",
+          "S5130-28G",
+          "UniCloud UDS 私有云",
+          "UniPoD S80000"
+        ]
+      },
+      {
+        "id": "TR-04",
+        "category": "高可用",
+        "text": "核心设备须支持冗余部署，任一设备故障不影响业务连续性",
+        "mandatory": true,
+        "covered": true,
+        "answer": "需专项承诺",
+        "reason": "高可用 类要求不通过配置体现，须以服务承诺或协议条款响应",
+        "models": [
+          "OceanStor Pacific 分布式",
+          "S5130-28G",
+          "UniCloud UDS 私有云",
+          "UniPoD S80000"
+        ]
+      },
+      {
+        "id": "TR-05",
+        "category": "安全",
+        "text": "提供零信任接入方案，覆盖员工与第三方接入",
+        "mandatory": false,
+        "covered": true,
+        "answer": "覆盖",
+        "reason": "配置含 cloud_security 产品线",
+        "models": [
+          "OceanStor Pacific 分布式",
+          "S5130-28G",
+          "UniCloud UDS 私有云",
+          "UniPoD S80000"
+        ]
+      },
+      {
+        "id": "TR-06",
+        "category": "服务",
+        "text": "提供原厂三年质保与 7x24 响应",
+        "mandatory": true,
+        "covered": true,
+        "answer": "需专项承诺",
+        "reason": "服务 类要求不通过配置体现，须以服务承诺或协议条款响应",
+        "models": [
+          "OceanStor Pacific 分布式",
+          "S5130-28G",
+          "UniCloud UDS 私有云",
+          "UniPoD S80000"
+        ]
+      },
+      {
+        "id": "TR-07",
+        "category": "交付",
+        "text": "须在合同签订后 30 日内完成交付与割接",
+        "mandatory": true,
+        "covered": true,
+        "answer": "需专项承诺",
+        "reason": "交付 类要求不通过配置体现，须以服务承诺或协议条款响应",
+        "models": [
+          "OceanStor Pacific 分布式",
+          "S5130-28G",
+          "UniCloud UDS 私有云",
+          "UniPoD S80000"
+        ]
+      }
+    ],
+    "coverage": {
+      "total": 7,
+      "covered": 7,
+      "rate": 1.0,
+      "mandatory_total": 6,
+      "mandatory_covered": 6,
+      "mandatory_rate": 1.0,
+      "uncovered_mandatory": []
+    },
+    "playbook": {
+      "positioning": "**弹性优先于单机性能** —— 互联网客户的成本波动大，要能在大促时扩、平时缩，而不是为峰值常年付费。",
+      "leverage": [
+        "混合云/多云纳管能力：客户已有 IDC 资产，不必全量替换，**先纳管再优化**",
+        "分布式存储的 EC 纠删码：同等容量下存储成本低于传统 RAID 阵列",
+        "确定性网络（5G+TSN）：客户若有多地边缘节点，这是差异点"
+      ],
+      "risk": "互联网客户决策快、变价快 —— **报价要给分档，给三档而不是一个价**，留出谈判空间也留出客户的心理选择"
+    },
+    "common_playbook": [
+      "**以 TCO 而非采购价作为报价主线**：把三年电费与运维摊到月度，让客户看到「买贵一点但三年更便宜」是可能的 —— 这也是我们毛利率能守住的原因",
+      "**主动暴露不擅长的项**：方案里写明哪些需求我们不满足、建议如何补，比被客户测出来更有说服力",
+      "**交付节奏前置承诺**：互联网客户最怕的不是买贵，是买完用不上"
+    ],
+    "difference_note": "岗位说明书写的是「投标**目标**」而非「投标应标」—— 应标是逐条应答（必需但不够），**目标是围绕中标做策略**。本模块在应答表之外输出打法策略，这是与纯应答工具的根本区别。",
+    "assumption_refs": [
+      "D-01",
+      "D-02"
+    ]
+  }
+}
