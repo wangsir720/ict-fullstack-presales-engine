@@ -47,8 +47,10 @@ def _summary(pkg: dict) -> None:
               % (x["label"], x["total_cost_index"],
                  "是" if x["meets_requirements"] else "否",
                  sum(i["qty"] for i in x["items"])))
-    print("  三年 TCO（已计入部分）%.0f 元 ｜ 毛利率 %s"
-          % (pkg["tco"]["three_year_known_cny"], c["margin_note"][:28]))
+    note = c["margin_note"]
+    margin = "未校验（采购价未给出）" if "未校验" in note else note
+    print("  三年 TCO（已计入部分）%.0f 元 ｜ 毛利 %s"
+          % (pkg["tco"]["three_year_known_cny"], margin))
     print("  校验 %s ｜ 应答覆盖率 %.0f%%（强制项 %.0f%%）"
           % (c["verdict"], b["coverage"]["rate"] * 100,
              b["coverage"]["mandatory_rate"] * 100))

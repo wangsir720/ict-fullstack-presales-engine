@@ -150,7 +150,17 @@ python -m pytest -q
 | `tco_table.csv` | 三档配置明细，可直接贴进 Excel 做二次分析 |
 | `result.json` | 全量结构化结果 |
 
-## 7. 实测输出
+## 7. 结果演示
+
+三个场景一次跑完（`python -m src.cli --all`）：
+
+![命令行输出](assets/screenshots/demo-01-cli.png)
+
+电商场景的报价单（`output/ecommerce_platform/quote_package.md`，含三档配置、推导链与报价校验）：
+
+![报价单](assets/screenshots/demo-02-quote.png)
+
+对应的纯文本：
 
 ```text
 $ python -m pytest -q
